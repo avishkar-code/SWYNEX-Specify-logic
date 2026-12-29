@@ -1,152 +1,222 @@
-# SWYNEX-Specify-logic
+# **DIGITAL CONTROLLER**
 
-\# Digital Controller – SWYNEX VLSI Design Internship
+##### SWYNEX VLSI Design Internship | Task 01
 
 
 
-\## 1. Project Overview
+\---
 
 
 
-This project focuses on specifying and validating the logic of a simulated digital controller as part of Task 01 of the SWYNEX VLSI Design Internship.
+##### 1\. Project Overview
 
 
 
-The project uses a supplied synthetic practice dataset containing 16 records.
+This project focuses on specifying and validating the logic of a simulated digital controller using the synthetic practice dataset supplied by SWYNEX.
 
 
 
-\## 2. Project Objectives
+The objective is to define the controller's logical behaviour, document design assumptions, implement the logic using Verilog HDL, and demonstrate its functionality through simulation and validation.
 
 
 
-\- Specify digital controller logic.
+##### 2\. Project Objectives
 
-\- Develop a truth table.
 
-\- Document design assumptions and decisions.
 
-\- Implement the logic using Verilog HDL.
+\- Develop the controller's truth table.
 
-\- Simulate the design using EDA Playground.
+\- Derive the corresponding Boolean expression.
 
-\- Validate normal, missing-input and invalid-input cases.
+\- Document clock and reset assumptions.
 
+\- Implement the specified logic using Verilog HDL.
 
+\- Verify the design through simulation.
 
-\## 3. Input and Output Signals
+\- Perform input validation for missing and invalid values.
 
 
 
-| Signal | Description |
+##### 3\. Signal Description
 
-|---|---|
 
-| reset | Controller reset input |
 
-| enable | Enables controller operation |
+The controller consists of four single-bit inputs and one output.
 
-| input\_a | First digital input |
 
-| input\_b | Second digital input |
 
-| expected\_output | Expected controller output |
+\*\*Input Signals\*\*
 
 
 
-\## 4. Boolean Expression
+\- `reset` – Resets the controller. Assumed active-high.
 
+\- `enable` – Enables controller operation. Assumed active-high.
 
+\- `input\_a` – First digital input.
 
-The controller logic is represented by:
+\- `input\_b` – Second digital input.
 
 
 
-\*\*Y = NOT(reset) AND enable AND input\_a AND input\_b\*\*
+###### Output Signal
 
 
 
-The output becomes HIGH (1) only when reset is LOW (0), enable is HIGH (1), and both input signals are HIGH (1).
+\- expected\_output – Represents the expected controller output.
 
 
 
-\## 5. Tools Used
+#### 4\. Boolean Logic Specification
 
 
 
-\- Verilog HDL
+The controller follows the Boolean expression:
 
-\- EDA Playground
 
-\- Icarus Verilog
 
-\- Python
+Y = NOT(reset) AND enable AND input\_a AND input\_b
 
-\- GitHub
 
 
+The output becomes HIGH (1) only when:
 
-\## 6. Validation
 
 
+\- Reset = 0
 
-Three test cases are included:
+\- Enable = 1
 
+\- Input A = 1
 
+\- Input B = 1
 
-| Test ID | Description |
 
-|---|---|
 
-| T01 | Normal input verification |
+For every other input combination, the output remains LOW (0).
 
-| T02 | Missing or empty input detection |
 
-| T03 | Invalid binary input detection |
 
+#### 5\. Design Assumptions
 
 
-Verilog simulation is used to verify the controller logic. Python is used separately to validate missing and invalid input values.
 
+1\. All input signals are single-bit binary values (0 or 1).
 
+2\. Reset is active-high.
 
-\## 7. Design Assumptions
+3\. Enable is active-high.
 
+4\. Reset has priority over enable.
 
+5\. The controller uses combinational logic.
 
-\- All controller signals are single-bit binary values.
+6\. No clock signal or timing requirements are specified in the supplied dataset.
 
-\- Reset is assumed to be active-high.
 
-\- Enable is assumed to be active-high.
 
-\- Reset has priority over enable.
+#### 6\. Implementation and Simulation
 
-\- The output is combinational.
 
-\- No clock signal or timing requirements were supplied.
 
+The controller logic is implemented using Verilog HDL.
 
 
-\## 8. Limitations
 
+Simulation is performed using EDA Playground with the Icarus Verilog simulator.
 
 
-\- This is a simulated project, not a physical hardware implementation.
 
-\- Clocked operation is not implemented.
+A separate testbench provides input combinations and observes the resulting output.
 
-\- Reset synchronization and timing are not specified.
 
-\- Input-data validation is performed separately from the Verilog circuit.
 
+#### 7\. Validation
 
 
 
+Three validation scenarios are considered:
 
-\## 10. Conclusion
 
 
+\*\*T01 – Normal Input\*\*
 
-The project demonstrates the specification of digital controller logic through a truth table, Boolean expression, Verilog implementation, simulation and input-data validation.
+
+
+Checks whether the controller produces the correct output for valid binary inputs.
+
+
+
+\*\*T02 – Missing or Empty Input\*\*
+
+
+
+Checks whether the input-validation program detects missing signal values.
+
+
+
+\*\*T03 – Constraint Violation\*\*
+
+
+
+Checks whether non-binary values, such as 2, are rejected.
+
+
+
+Verilog simulation is used for logic verification, while Python is used separately for input-data validation.
+
+
+
+#### 8\. Tools and Technologies
+
+
+
+\- Verilog HDL – Digital logic implementation.
+
+\- EDA Playground – Online circuit simulation.
+
+\- Icarus Verilog – Verilog simulation engine.
+
+\- Python – Input-data validation.
+
+\- GitHub – Project version control and documentation.
+
+
+
+#### 9\. Limitations
+
+
+
+\- This project is a simulation-based implementation, not a physical hardware design.
+
+\- Clocked behaviour is not implemented because no clock specification was supplied.
+
+\- Reset synchronization and timing characteristics are not defined.
+
+\- Missing and invalid input detection is handled separately from the Verilog controller.
+
+
+
+#### 10\. Conclusion
+
+
+
+This project demonstrates the specification of a digital controller through Boolean logic, truth-table development, Verilog implementation, simulation and input validation.
+
+
+
+The implementation provides a reproducible demonstration of the specified controller behaviour using synthetic practice data.
+
+
+
+\---
+
+
+
+\*\*Project:\*\* Digital Controller (Simulated)  
+
+\*\*Internship:\*\* SWYNEX VLSI Design Internship  
+
+\*\*Task:\*\* 01 – Specify Logic
 
